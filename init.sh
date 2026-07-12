@@ -13,12 +13,19 @@
 # Telling "the red I planned for" apart from "the red that means you're broken" is the
 # whole job of a lifecycle step. A script that cannot do that is just `npm test` with
 # extra words.
+# Note: deliberately NOT `set -e`. We have to inspect the gate's exit code rather than
+# die on it. That means every step that SHOULD be fatal has to say so explicitly.
 set -uo pipefail
 
 # The one test the active feature is allowed to fail. Keep in step with feature_list.json.
 EXPECTED_RED="src/lib/beatStyles.amapiano.test.ts"
 
-npm install
+if ! npm install; then
+  echo
+  echo "❌ 'npm install' failed — stopping before the gate."
+  echo "   Check your Node version (20+ required) and your network, then re-run."
+  exit 1
+fi
 
 echo
 echo "Asserting baseline gate (npm run check)…"
