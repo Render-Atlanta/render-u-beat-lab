@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { defineConfig, configDefaults } from "vitest/config";
 import { normalizePath } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -33,5 +33,8 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.test.{ts,tsx}"],
+    // `*.ext.test.ts` are opt-in workshop EXTENSION acceptances (kept out of the
+    // graded gate). In this completed repo they pass; run them with `npm run test:ext`.
+    exclude: [...configDefaults.exclude, "**/*.ext.test.{ts,tsx}"],
   },
 });
